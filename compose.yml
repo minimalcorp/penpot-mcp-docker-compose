@@ -1,0 +1,14 @@
+services:
+  penpot-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "4400:4400"
+      - "4401:4401"
+      - "4402:4402"
+      - "4403:4403"
+    volumes:
+      # Persist logs
+      - ./mcp-server/logs:/app/mcp-server/logs
+    restart: unless-stopped
